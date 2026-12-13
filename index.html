@@ -54755,7 +54755,7 @@ render();
   /* [v4.32-SUBNAV] เมนูบน: แท็บย่อยตามหน้า — Home = Exchange · Wallet / Assets = Overview · Futures · Earn · Spot · Commission
      คลิกแล้วสั่ง .click() ที่แท็บเดิมในหน้า (ฟังก์ชัน _hmSetTab / astSwitchTab เดิมทำงานเหมือนเดิม) · สถานะ active อ่านจากแท็บเดิม · เฉพาะเดสก์ท็อป */
   var SUB_DEF = {
-    home:  [['Wallet', function(){ return $('hm-tab-wl'); }]],
+    home:  [['Exchange', function(){ return $('hm-tab-ex'); }], ['Wallet', function(){ return $('hm-tab-wl'); }]],
     assets:['Overview','Futures','Earn','Spot','Commission'].map(function(n){
       return [n, function(){ var a=document.querySelectorAll('#astTopTabs .ast-tab-item'); for(var i=0;i<a.length;i++){ if(a[i].textContent.trim()===n) return a[i]; } return null; }];
     })
