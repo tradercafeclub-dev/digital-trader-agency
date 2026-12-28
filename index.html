@@ -55196,13 +55196,14 @@ function fit(){
         method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + c.token },
         body: JSON.stringify({ token: tk, lang: pushLang() })
       });
-      if (r.ok) pushKey = key;
+      if (r.ok) { pushKey = key; try { if (A.setPushLang) A.setPushLang(pushLang()); } catch (e2) {} }   // สมัครรับประกาศ (Broadcast) ตามภาษา
     } catch (e) { /* เงียบ — ลองใหม่รอบ poll หน้า */ } finally { pushBusy = false; }
   }
   window.__tccOnPushToken = function () { pushKey = ''; ensureChat(false).then(pushSync).catch(function () {}); };
   window.tccPushUnregister = function () {
     try {
       var A = window.TCCAndroid, tk = A && A.getPushToken ? String(A.getPushToken() || '') : '';
+      try { if (A && A.clearPushTopics) A.clearPushTopics(); } catch (e2) {}
       if (tk && chat && chat.token) fetch(SCH_API_URL + '/api/push/unregister', {
         method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + chat.token },
         body: JSON.stringify({ token: tk })
