@@ -16704,7 +16704,7 @@ function renderSpHoldings() {
     const name   = _COIN_NAMES[r.coin]  || r.coin;
     const balStr = r.coin === 'USDT'
       ? r.bal.toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 })
-      : r.bal.toFixed(8).replace(/\.?0+$/, '');
+      : fmtNum(r.bal, 8);
     const usdStr = '≈ $' + r.usd.toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 });
     const initial = r.coin.charAt(0);
     return `<div class="sp-hold-row" ${r.coin === 'USDT' ? '' : `onclick="openSpotAsset('${r.coin}')"`}>
@@ -18858,7 +18858,8 @@ async function _commFetchWithRetry(action, data, cacheKey, ttl) {
   try {
     return await dbRead(action, data, cacheKey, ttl);
   } catch (e1) {
-    console.warn('[astRenderCommissionTab] ' + action + ' ล้มเหลวรอบแรก กำลัง retry...', e1 && e1.message);
+    if (String(e1 && e1.message).indexOf('[Timeout]') > -1) { const s0 = cacheKey ? LS.get(cacheKey) : null; if (s0 && s0.data) return s0.data; throw e1; } // [FIX-STACK]
+console.warn('[astRenderCommissionTab] ' + action + ' ล้มเหลวรอบแรก กำลัง retry...', e1 && e1.message);
     await new Promise(r => setTimeout(r, 1500));
     try {
       return await dbRead(action, data, cacheKey, ttl);
@@ -19879,6 +19880,24 @@ async function _saveSpotCoinDelta(coin, delta) {
   }
 }
 
+// [FIX-ASOF] แสดงเวลาของยอด USDT (⚠ = ยังเป็นข้อมูลจากแคช)
+function _balAsOfRefresh() {
+  try {
+    const uid = String(USER_PROFILE.uid || ''), live = window._usdtLive;
+    const ok = !!(live && live.uid === uid);
+    const ts = ok ? live.ts : ((LS.get('bal_fallback_' + uid) || {})._ts || 0);
+    const p = n => String(n).padStart(2, '0'), d = new Date(ts);
+    const txt = (ok ? '' : '⚠ ') + 'USDT · ' + (ts ? p(d.getDate()) + '/' + p(d.getMonth() + 1) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) : '—');
+    ['spotTotalUsd', 'astTotalUsd'].forEach(id => {
+      let a = document.getElementById(id); if (!a) return;
+      if (id === 'astTotalUsd') a = a.parentNode;
+      let n = document.getElementById(id + 'AsOf');
+      if (!n) { n = document.createElement('div'); n.id = id + 'AsOf'; n.style.cssText = 'font-size:11px;margin-top:2px'; a.insertAdjacentElement('afterend', n); }
+      n.style.color = ok ? 'var(--t2)' : 'var(--gold)';
+      n.textContent = txt;
+    });
+  } catch (e) {}
+}
 function getSpotUSDT() {
   return mainWalletBalance;
 }
@@ -20036,6 +20055,7 @@ function renderSpotBalanceList() {
 
   if (tu) tu.textContent = '≈ $' + fmtM(totalUsdt);
   updateSpotTodayPnl(totalUsdt); // [SPOT-PNL]
+  _balAsOfRefresh();
 
   // Build rows
   const rows = [];
@@ -20075,9 +20095,9 @@ function renderSpotBalanceList() {
         </div>
       </div>
       <div style="text-align:right" class="ast-hideable">
-        <div style="font-size:15px;font-weight:600;font-family:var(--mono)">${r.coin==='USDT' ? fmtM(r.bal) : r.bal.toFixed(8)}</div>
+        <div style="font-size:15px;font-weight:600;font-family:var(--mono)">${r.coin==='USDT' ? fmtM(r.bal) : fmtNum(r.bal, 8)}</div>
         <div style="font-size:12px;color:var(--t2);margin-top:2px">≈ $${fmtM(r.usd)}</div>
-        ${r.locked > 0 ? `<div style="font-size:10px;color:var(--y)">Locked: ${r.locked.toFixed(4)}</div>` : ''}
+        ${r.locked > 0 ? `<div style="font-size:10px;color:var(--y)">Locked: ${fmtNum(r.locked, 4)}</div>` : ''}
       </div>
     </div>
   `).join('');
@@ -20108,6 +20128,7 @@ function _perfMark(name) {
 }
 
 function updateOverviewBalances() {
+  _balAsOfRefresh();
   // [FIX-3] ถ้า loadDashboard ยังไม่เสร็จ → แสดง loading indicator แทน 0.00
   // ป้องกันผู้ใช้เห็น "0.00 USDT" ก่อนข้อมูลจริงมา
   if (!window._dashboardReady) {
@@ -20772,7 +20793,7 @@ function renderSndCoinList(q) {
     const bal = parseFloat(c.bal) || 0;
     const price = parseFloat(S?.coinPrices?.[c.coin]) || (c.coin === 'USDT' ? 1 : 0);
     const usdVal = bal * price;
-    const balDisplay = c.coin === 'USDT' ? fmtM(bal) : bal.toFixed(8);
+    const balDisplay = c.coin === 'USDT' ? fmtM(bal) : fmtNum(bal, 8);
     const usdDisplay = fmtM(usdVal);
     const hasBalance = bal > 0;
     return `
@@ -36679,6 +36700,7 @@ const _DB_READ_ACTIONS = new Set(['getWithdrawPolicy','getDashboard','getDashboa
   'getOpenPositions','getOpenPositionsWithDD','getContractStatus','getContractStatusBatch',
   'getFuturesPositionRealized']); // [v8.4-RZPNL] read-only
 const _DB_INFLIGHT = new Map();
+['getMemberDashboard','getReferralDashboard','getSpotCoinBalances'].forEach(a => _DB_READ_ACTIONS.add(a)); // [FIX-STACK] กันยิงซ้อน
 
 // ══════════════════════════════════════════════════════════════════
 // [v4.10-REQID] request_id — idempotency คงทนสำหรับ action เงินของสมาชิก (คู่กับ GAS v4.10 ชีต RequestLog)
@@ -36787,7 +36809,7 @@ function dbCallRaw(action, data = {}) {
     return (async () => {
       try { return await _dbCallRawOnce(action, _d); }
       catch (e) {
-        if (e && e.message && e.message.indexOf('[Timeout]') > -1) return await _dbCallRawOnce(action, _d);
+        // [FIX-STACK] Timeout ไม่ยิงซ้ำ เพราะ GAS ยังทำคำขอเดิมอยู่
         if (_dbIsNetErr(e)) { await _dbNetRetryWait(); return await _dbCallRawOnce(action, _d); }   // [v4.23-NETRETRY]
         throw e;
       }
@@ -36798,7 +36820,7 @@ function dbCallRaw(action, data = {}) {
   const p = (async () => {
     try { return await _dbCallRawOnce(action, data); }
     catch (e) {
-      if (e && e.message && e.message.indexOf('[Timeout]') > -1) return await _dbCallRawOnce(action, data);
+      // [FIX-STACK] Timeout ไม่ยิงซ้ำ เพราะ GAS ยังทำคำขอเดิมอยู่
       if (_dbIsNetErr(e)) { await _dbNetRetryWait(); return await _dbCallRawOnce(action, data); }   // [v4.23-NETRETRY]
       throw e;
     }
@@ -37025,7 +37047,7 @@ async function _dbCallRawOnce(action, data = {}, _authRetry = false) {
   // ดูเหมือนผ่านครั้งที่ 2) แก้: ใส่ AbortController timeout 20s + error message ชัดเจน
   if (action === 'getDashboard' && data && data.tzOffsetMin === undefined) data = Object.assign({}, data, { tzOffsetMin: _fdpTz() }); // [vx6-DAILY-PNL]
   const _ctrl = new AbortController();
-  const _timeoutMs = /^cfLoan(Create|CheckRelease)$/.test(action) ? 90000 : 20000; // [V9_6] ขอกู้ต้องเรียก CF หลายรอบ ใช้เวลาเกิน 20 วิ
+  const _timeoutMs = /^cfLoan(Create|CheckRelease)$/.test(action) ? 90000 : (_DB_READ_ACTIONS.has(action) ? 60000 : 20000); // [FIX-STACK] อ่าน 60 วิ, เขียน 20 วิ เท่าเดิม
   const _timer = setTimeout(() => _ctrl.abort(), _timeoutMs);
   try {
     const res = await fetch(SCRIPT_URL, {
@@ -37059,7 +37081,8 @@ async function _dbCallRawOnce(action, data = {}, _authRetry = false) {
     }
     if (!json.ok) throw tccMkGasError(json, 'GAS error: ' + action);
     // [vx6-DAILY-PNL] sync FDP: getDashboard → เก็บ today; action ที่เปลี่ยน realized PNL → ล้าง cache (ใช้ HIST fallback จนกว่าจะ sync ใหม่)
-    try { if (action === 'getDashboard') _fdpApplyDash(json.data); else if (_FDP_INVALIDATE_ACTIONS.test(action)) fdpInvalidate(); } catch (_e) {}
+    if (/^getDashboard(Lite)?$/.test(action) && data && data.uid) { window._usdtLive = { uid: String(data.uid), ts: Date.now() }; setTimeout(_balAsOfRefresh, 0); } // [FIX-ASOF]
+try { if (action === 'getDashboard') _fdpApplyDash(json.data); else if (_FDP_INVALIDATE_ACTIONS.test(action)) fdpInvalidate(); } catch (_e) {}
     // [vx10-AFTD-CACHE] เขียนสำเร็จ → cache Assets→Direct หมดอายุ; ถ้าผู้ใช้กำลังดูหน้านั้นอยู่ให้ refresh ทันที
     try {
       if (_AFTD_INVALIDATE_ACTIONS.test(action) && typeof aftdInvalidate === 'function') {
@@ -40178,7 +40201,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // [PERF-COMM 2026-11-13] preload ข้อมูล Commission เบื้องหลังหลัง boot เสร็จ — ผู้ใช้เปิดแท็บ Commission แล้วเห็นข้อมูลทันที
     // (silent = ไม่ขึ้น toast ถ้าล้มเหลว · มี guard _commTabLoading/throttle ในฟังก์ชันอยู่แล้ว)
     setTimeout(() => {
-      try { if (typeof astRenderCommissionTab === 'function') astRenderCommissionTab({ silent: true }); } catch (_e) {}
+      try { if (typeof currentPage !== 'undefined' && currentPage === 'assets' && astCurrentTab === 'commission') astRenderCommissionTab({ silent: true }); } catch (_e) {} // [FIX-COMM-LAZY]
     }, 1500);
   })();
 
@@ -42382,7 +42405,7 @@ function loanOpenCoinPicker() {
           </div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:13px;font-weight:600;color:var(--t1);">${bal > 0 ? bal.toFixed(6) : '0.000000'}</div>
+          <div style="font-size:13px;font-weight:600;color:var(--t1);">${bal > 0 ? fmtNum(bal, 6) : '0.000000'}</div>
           <div style="font-size:11px;color:var(--t3);">${price > 0 && bal > 0 ? '≈ $' + balUSDT.toFixed(2) : 'Spot Balance'}</div>
         </div>
         ${isActive ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--y)" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
