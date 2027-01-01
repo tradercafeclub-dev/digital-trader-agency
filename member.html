@@ -443,13 +443,13 @@ input[type=number].tc-inp::-webkit-inner-spin-button{-webkit-appearance:none;mar
       <div class="step-card">
         <div class="step-title"><div class="step-num">2</div><span data-i18n="m1.reg.s2">ทีม & ที่อยู่</span></div>
         <div class="field">
+          <label><span data-i18n="m1.reg.wallet">ที่อยู่กระเป๋า BEP-20</span> <span class="req">*</span></label>
+          <input class="inp" id="r-wallet" placeholder="0x..." autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
           <label><span data-i18n="m1.reg.team">ทีมสังกัด</span> <span class="req">*</span></label>
           <select class="sel" id="r-team">
             <option value="" data-i18n="m1.reg.team.ph">-- เลือกทีม --</option>
-            <option>Angle Team</option><option>Star Cafe</option><option>Mirin Coffee</option>
-            <option>Boon Coffee</option><option>อษย์ Cafe</option><option>DJ Team</option>
-            <option>VUDDY_GM</option><option>Guitarbopp</option><option>Tangmo</option>
-            <option>ประไทย</option><option>DM.DSPI</option>
           </select>
         </div>
         <div class="row2">
@@ -457,7 +457,7 @@ input[type=number].tc-inp::-webkit-inner-spin-button{-webkit-appearance:none;mar
             <label data-i18n="m1.reg.country">ประเทศ</label>
             <select class="sel" id="r-country">
               <option value="TH" data-i18n="m1.reg.country.th">🇹🇭 ประเทศไทย</option>
-              <option value="OTHER" data-i18n="m1.reg.country.other">ต่างประเทศ</option>
+              <option value="LA">🇱🇦 ລາວ</option><option value="MM">🇲🇲 မြန်မာ</option><option value="KH">🇰🇭 កម្ពុជា</option><option value="VN">🇻🇳 Việt Nam</option><option value="MY">🇲🇾 Malaysia</option><option value="ID">🇮🇩 Indonesia</option><option value="CN">🇨🇳 中国</option><option value="GLOBAL">🌐 Global</option>
             </select>
           </div>
           <div class="field">
@@ -620,7 +620,7 @@ input[type=number].tc-inp::-webkit-inner-spin-button{-webkit-appearance:none;mar
     </div>
   </div>
   <div class="terms-body">
-    <div class="info-wrap">
+    <div class="info-wrap" id="tc-terms">
       <div class="info-card"><h3 data-i18n="m1.t.core.h">🛡️ ข้อตกลงหลัก</h3><p data-i18n-html="m1.t.core.p">เทรดในพอร์ตของตัวเองบน <b style="color:var(--gold)">Binance</b> อันดับ 1 ของโลก — ไม่มีการเชื่อมต่อภายนอก</p></div>
       <div class="info-card"><h3 data-i18n="m1.t.qual.h">✅ คุณสมบัติที่ต้องมี</h3>
         <div class="lvl"><div class="lvl-no">1</div><div class="lvl-txt" data-i18n="m1.t.qual.1">บัญชีไบแนนซ์ KYC + Pass Key</div></div>
@@ -667,6 +667,11 @@ input[type=number].tc-inp::-webkit-inner-spin-button{-webkit-appearance:none;mar
 //  • key ขึ้นต้น m1. ไม่ชนกับ key ของ index (ui_xxxx) และไฟล์ Line (page.key)
 // ════════════════════════════════════════════════════════════════
 const TCC_I18N = {
+  "m1.au.fail":["เชื่อมต่อบัญชีจากระบบหลักไม่สำเร็จ", "Could not connect your account from the main system", "Không kết nối được tài khoản từ hệ thống chính", "មិនអាចភ្ជាប់គណនីពីប្រព័ន្ធមេ", "ပင်မစနစ်မှ အကောင့်ကို ချိတ်ဆက်၍မရပါ", "ເຊື່ອມຕໍ່ບັນຊີຈາກລະບົບຫຼັກບໍ່ສຳເລັດ", "Tidak dapat menyambung akaun dari sistem utama", "Tidak bisa menghubungkan akun dari sistem utama", "无法从主系统连接您的账户"],
+  "m1.au.relogin":["เข้าสู่ระบบใหม่", "Sign in again", "Đăng nhập lại", "ចូលម្ដងទៀត", "ပြန်ဝင်ရန်", "ເຂົ້າສູ່ລະບົບໃໝ່", "Log masuk semula", "Masuk lagi", "重新登录"],
+  "m1.au.expired":["เซสชันหมดอายุ", "Session expired", "Phiên đã hết hạn", "សម័យប្រើប្រាស់ផុតកំណត់", "ဆက်ရှင် သက်တမ်းကုန်ပါပြီ", "ເຊດຊັນໝົດອາຍຸ", "Sesi tamat", "Sesi berakhir", "会话已过期"],
+  "m1.reg.wallet":["ที่อยู่กระเป๋า BEP-20", "BEP-20 wallet address", "Địa chỉ ví BEP-20", "អាសយដ្ឋានកាបូប BEP-20", "BEP-20 ပိုက်ဆံအိတ်လိပ်စာ", "ທີ່ຢູ່ກະເປົາ BEP-20", "Alamat dompet BEP-20", "Alamat dompet BEP-20", "BEP-20 钱包地址"],
+  "m1.reg.v.wallet":["ที่อยู่กระเป๋า BEP-20 ไม่ถูกต้อง", "Invalid BEP-20 wallet address", "Địa chỉ ví BEP-20 không hợp lệ", "អាសយដ្ឋានកាបូប BEP-20 មិនត្រឹមត្រូវ", "BEP-20 လိပ်စာ မမှန်ပါ", "ທີ່ຢູ່ກະເປົາ BEP-20 ບໍ່ຖືກຕ້ອງ", "Alamat dompet BEP-20 tidak sah", "Alamat dompet BEP-20 tidak valid", "BEP-20 钱包地址无效"],
   "m1.loading":["กำลังโหลด...", "Loading...", "Đang tải...", "កំពុងផ្ទុក...", "တင်နေသည်...", "ກຳລັງໂຫລດ...", "Memuatkan...", "Memuat...", "加载中..."],
   "m1.loadingData":["กำลังโหลดข้อมูล...", "Loading data...", "Đang tải dữ liệu...", "កំពុងផ្ទុកទិន្នន័យ...", "ဒေတာတင်နေသည်...", "ກຳລັງໂຫລດຂໍ້ມູນ...", "Memuatkan data...", "Memuat data...", "正在加载数据..."],
   "m1.loadingMember":["กำลังโหลดข้อมูลสมาชิก...", "Loading member data...", "Đang tải thành viên...", "កំពុងផ្ទុកសមាជិក...", "အဖွဲ့ဝင်ဒေတာတင်နေသည်...", "ກຳລັງໂຫລດຂໍ້ມູນສະມາຊິກ...", "Memuatkan data ahli...", "Memuat data anggota...", "正在加载会员数据..."],
@@ -972,6 +977,7 @@ function tccApplyLang(rerender){
   document.querySelectorAll('[data-i18n-html]').forEach(function(el){ el.innerHTML = tccT(el.getAttribute('data-i18n-html')); });
   document.querySelectorAll('[data-i18n-ph]').forEach(function(el){ el.placeholder = tccT(el.getAttribute('data-i18n-ph')); });
   document.querySelectorAll('[data-i18n-title]').forEach(function(el){ el.title = tccT(el.getAttribute('data-i18n-title')); });
+  try{ if(typeof tccTermsRender==='function') tccTermsRender(); }catch(e){}   // [TC-INFO]
   if(rerender){ try{ if(typeof tcRender==='function' && TC && TC.member) tcRender(); }catch(e){} }
 }
 function tccSetLang(l, persist){
@@ -1002,10 +1008,107 @@ tccApplyLang(false);   // static HTML (view terms / topbar) — render JS จะ
 </script>
 <script>
 // ════════════════════════════════
+//  [TC-INFO] เนื้อหา T&C จากเว็บ Info (ตาราง PageContent แถว termcondition)
+//  • ข้อความในไฟล์เป็นค่าสำรอง ใช้เมื่อโหลดไม่สำเร็จหรือยังไม่มีแถว
+//  • ภาษาที่ยังไม่มีคำแปล → อังกฤษ → ไทย
+// ════════════════════════════════
+var TC_TERMS_URL = 'https://information.smpbonus9.workers.dev/api/noco/pagecontent?where=' + encodeURIComponent('(PageKey,eq,termcondition)');
+var TC_TERMS_TTL = 60000;
+var _tcTerms = { box: document.getElementById('tc-terms'), orig: '', row: null, at: 0, busy: false, shown: false };
+(function(){
+  // เก็บต้นฉบับในไฟล์ไว้คืนค่า (data-i18n จะแปลซ้ำให้เอง)
+  if(_tcTerms.box) _tcTerms.orig = _tcTerms.box.innerHTML;
+})();
+
+// กรอง HTML จากฐานข้อมูล: เก็บเฉพาะแท็กแสดงข้อความ ตัดสคริปต์ ฟอร์ม และ event ทั้งหมด
+function _tcTermsClean(html){
+  var doc = new DOMParser().parseFromString(String(html||''), 'text/html');
+  var holder = doc.getElementById('tc-info-wrap-holder');
+  var root = holder || doc.body;
+  var OK = /^(DIV|P|H1|H2|H3|H4|H5|B|STRONG|I|EM|U|S|BR|HR|UL|OL|LI|SPAN|SMALL|SUB|SUP|TABLE|THEAD|TBODY|TR|TH|TD|A|IMG|FONT)$/;
+  var DROP = /^(SCRIPT|STYLE|IFRAME|FRAME|OBJECT|EMBED|FORM|INPUT|SELECT|TEXTAREA|BUTTON|LINK|META|BASE|SVG|MATH|TEMPLATE|NOSCRIPT)$/;
+  function walk(src, dst){
+    Array.prototype.forEach.call(src.childNodes, function(n){
+      if(n.nodeType===3){ dst.appendChild(document.createTextNode(n.nodeValue)); return; }
+      if(n.nodeType!==1) return;
+      var tag = String(n.nodeName).toUpperCase();
+      if(DROP.test(tag) || n.id==='tc-app-root') return;
+      if(!OK.test(tag)){ walk(n, dst); return; }
+      var el = document.createElement(tag);
+      ['class','colspan','rowspan','color','alt'].forEach(function(a){ if(n.hasAttribute(a)) el.setAttribute(a, n.getAttribute(a)); });
+      var st = n.getAttribute('style');
+      if(st && !/url\s*\(|expression|@import|\\|position\s*:\s*(fixed|absolute)/i.test(st)) el.setAttribute('style', st);
+      var href = n.getAttribute('href'), img = n.getAttribute('src');
+      if(tag==='A' && /^https:\/\//i.test(href||'')){ el.setAttribute('href', href); el.setAttribute('target','_blank'); el.setAttribute('rel','noopener noreferrer'); }
+      if(tag==='IMG'){ if(!/^https:\/\//i.test(img||'')) return; el.setAttribute('src', img); el.setAttribute('style','max-width:100%'); }
+      walk(n, el);
+      dst.appendChild(el);
+    });
+  }
+  var out = document.createElement('div');
+  walk(root, out);
+  return out.textContent.trim() ? out.innerHTML : '';
+}
+
+// เนื้อหาไทยในฐานข้อมูลยังตรงกับต้นฉบับในไฟล์หรือไม่ (ถ้าตรง ใช้คำแปลในไฟล์ได้)
+function _tcTermsSameAsFile(html){
+  var a = document.createElement('div'); a.innerHTML = _tcTerms.orig;
+  Array.prototype.forEach.call(a.querySelectorAll('[data-i18n],[data-i18n-html]'), function(el){
+    var h = el.getAttribute('data-i18n-html'), k = h || el.getAttribute('data-i18n'), v = TCC_I18N[k];
+    if(v){ if(h) el.innerHTML = v[0]; else el.textContent = v[0]; }
+  });
+  var b = document.createElement('div'); b.innerHTML = html;
+  var norm = function(x){ return x.textContent.replace(/\s+/g,''); };
+  return norm(a) === norm(b);
+}
+
+// คืน HTML ที่ควรแสดง หรือ '' = ใช้ข้อความในไฟล์
+function _tcTermsPick(){
+  var r = _tcTerms.row;
+  if(!r) return '';
+  var th = _tcTermsClean(r.HtmlContent);
+  if(_tccLang === 'th') return th;
+  var tr = _tcTermsClean(r['HtmlContent_' + _tccLang]);
+  if(tr) return tr;
+  if(th && _tcTermsSameAsFile(th)) return '';
+  return _tcTermsClean(r.HtmlContent_en) || th;
+}
+
+function tccTermsRender(){
+  var t = _tcTerms;
+  if(!t || !t.box) return;
+  var html = _tcTermsPick();
+  if(html){ t.box.innerHTML = html; t.shown = true; return; }
+  if(!t.shown) return;
+  t.box.innerHTML = t.orig; t.shown = false;
+  Array.prototype.forEach.call(t.box.querySelectorAll('[data-i18n]'), function(el){ el.textContent = tccT(el.getAttribute('data-i18n')); });
+  Array.prototype.forEach.call(t.box.querySelectorAll('[data-i18n-html]'), function(el){ el.innerHTML = tccT(el.getAttribute('data-i18n-html')); });
+}
+
+function tccTermsLoad(){
+  var t = _tcTerms;
+  if(t.busy || (t.at && Date.now() - t.at < TC_TERMS_TTL)) return;
+  t.busy = true;
+  var ctrl = new AbortController();
+  var timer = setTimeout(function(){ ctrl.abort(); }, 10000);
+  fetch(TC_TERMS_URL, { signal: ctrl.signal })
+    .then(function(res){ if(!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+    .then(function(data){
+      var list = Array.isArray(data) ? data : (data && data.list) || [];
+      t.row = list.filter(function(x){ return x && x.PageKey === 'termcondition'; })[0] || null;
+      t.at = Date.now();
+      tccTermsRender();
+    })
+    .catch(function(e){ console.warn('[TC-INFO]', e); })
+    .then(function(){ clearTimeout(timer); t.busy = false; });
+}
+</script>
+<script>
+// ════════════════════════════════
 //  CONFIG
 // ════════════════════════════════
 const CFG = {
-  WORKER_URL: 'https://tradercafeclub.tradercafeclub.workers.dev',
+  WORKER_URL: 'https://information.smpbonus9.workers.dev',
   BASE_URL: (function(){
     const u = window.location.href.split('?')[0].split('#')[0];
     return u;
@@ -1076,58 +1179,92 @@ async function nocoGet(tid,params=''){
   return list;
 }
 
-// Session cache
-let MEMBERS=[], TEAMS=[], PAYMENTS=[];
-const SS_MEMBERS='tcc_ss_members', SS_TEAMS='tcc_ss_teams', SS_PAYMENTS='tcc_ss_payments';
-const SS_TTL = 10 * 60 * 1000;
-function ssSet(k,d){try{sessionStorage.setItem(k,JSON.stringify({d,t:Date.now()}));}catch(e){}}
-function ssGet(k){try{const r=sessionStorage.getItem(k);if(!r)return null;const o=JSON.parse(r);if(Date.now()-o.t>SS_TTL){sessionStorage.removeItem(k);return null;}return o.d;}catch(e){return null;}}
-function ssClear(k){try{if(k)sessionStorage.removeItem(k);else[SS_MEMBERS,SS_TEAMS,SS_PAYMENTS].forEach(x=>sessionStorage.removeItem(x));}catch(e){}}
+// ── [API-NEW] ข้อมูลสมาชิกจาก /api/me/data (เซิร์ฟเวอร์ส่งเฉพาะข้อมูลที่บัญชีนี้มีสิทธิ์เห็น) ──
+let MEMBERS=[], TEAMS=[], PAYMENTS=[], ME_DATA=null;
+const SS_MEMBERS='members';
+const ME_TTL = 60000;
+let _meAt=0, _meBusy=null;
+function ssClear(){ _meAt=0; }
 
-async function ndbFetch(table,params={},_retry=0){
-  const url=new URL(`${WORKER_URL}/api/${table}`);
-  url.searchParams.set('limit',params.limit||100);
-  if(params.sort)url.searchParams.set('sort',params.sort);
-  if(params.offset)url.searchParams.set('offset',params.offset||0);
-  if(params.where)url.searchParams.set('where',params.where);
-  const res=await fetch(url.toString());
-  if(res.status===429 && _retry<3){
-    await new Promise(r=>setTimeout(r,(2**_retry)*2000));
-    return ndbFetch(table,params,_retry+1);
+// ใช้ session ร่วมกับ index.html (sessionStorage 'tcc_member')
+function tcSessGet(){
+  try{ const v=JSON.parse(sessionStorage.getItem('tcc_member')||'null'); if(v&&v.token&&v.exp&&Date.now()<v.exp) return v; }catch(e){}
+  return null;
+}
+function tcSessSet(d,bnbId){ try{ sessionStorage.setItem('tcc_member',JSON.stringify({token:d.token,exp:d.exp,bnbId:bnbId})); }catch(e){} }
+function tcSessClear(){ try{ sessionStorage.removeItem('tcc_member'); }catch(e){} }
+const _sameId=(a,b)=>String(a||'').trim().toLowerCase()===String(b||'').trim().toLowerCase();
+
+async function tcApi(path,opt={}){
+  const headers=Object.assign({},opt.headers||{});
+  const sess=tcSessGet();
+  if(sess && path.startsWith('/api/me/')) headers['Authorization']='Bearer '+sess.token;
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),20000);
+  let res, body;
+  try{
+    res=await fetch(WORKER_URL+path,{method:opt.method||'GET',headers,body:opt.body,signal:ctrl.signal});
+    body=await res.json().catch(()=>({}));
+  }catch(e){ throw new Error(tccT('m1.errFetch')); }
+  finally{ clearTimeout(timer); }
+  if(!res.ok){
+    const err=new Error(body.error||body.message||('API '+res.status)); err.status=res.status;
+    if(res.status===401 && path.startsWith('/api/me/')) tcSessClear();
+    throw err;
   }
-  if(!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e.error||`API ${res.status}`);}
-  return res.json();
+  return body;
 }
 
-async function ndbFetchAll(table,params={}){
-  const PAGE_SIZE=100;
-  let allRecords=[];
-  let offset=0;
-  let totalPages=0;
-  while(true){
-    const d=await ndbFetch(table,{...params,limit:PAGE_SIZE,offset});
-    const records=d.list||d.data?.list||[];
-    const pageInfo=d.pageInfo||d.data?.pageInfo||{};
-    allRecords=allRecords.concat(records);
-    totalPages++;
-    const totalCount=pageInfo.totalRows||pageInfo.total||0;
-    if(records.length<PAGE_SIZE||(totalCount>0&&allRecords.length>=totalCount)||records.length===0) break;
-    offset+=PAGE_SIZE;
-    if(totalPages>=20) break;
-  }
-  return allRecords;
+async function loadMe(force){
+  if(!force && ME_DATA && Date.now()-_meAt<ME_TTL) return ME_DATA;
+  if(_meBusy) return _meBusy;
+  _meBusy=tcApi('/api/me/data').then(d=>{
+    ME_DATA=d; _meAt=Date.now();
+    MEMBERS=d.members||[]; PAYMENTS=d.payments||[];
+    // ทีมที่เป็นเจ้าของ: เซิร์ฟเวอร์ส่งเป็นคีย์ "ชื่อ|ประเทศ" ซึ่งตรงกับค่าใน members/payments
+    TEAMS=d.ownedTeam?[{'ฐานข้อมูลทีม':d.ownedTeam,'Field 3':d.member&&d.member.BNB_ID}]:[];
+    return d;
+  }).finally(()=>{ _meBusy=null; });
+  return _meBusy;
 }
+async function loadMembers(force=false){ await loadMe(force); }
 
-async function ndbInsert(table,data){
-  const res=await fetch(`${WORKER_URL}/api/${table}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-  if(!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e.error||`Insert ${res.status}`);}
-  const result=await res.json();
-  _cacheBust(table);
-  return result;
+// คีย์ทีม "ชื่อ|TH" → "ชื่อ (🇹🇭 TH)"
+function teamLabel(k){
+  const s=String(k==null?'':k).trim(), i=s.lastIndexOf('|');
+  if(i<=0) return s;
+  const cc=s.slice(i+1).toUpperCase();
+  const flag=cc==='GLOBAL'?'🌐':/^[A-Z]{2}$/.test(cc)?String.fromCodePoint(0x1F1E6+cc.charCodeAt(0)-65,0x1F1E6+cc.charCodeAt(1)-65):'';
+  return s.slice(0,i)+' ('+(flag?flag+' ':'')+cc+')';
 }
 
 // Field accessors
-function payVal(p,f){const M={'bnb_id':p['Field 1'],'name':p['Field 2'],'team':p['Field 3'],'lva':p['Field 4'],'lvb':p['Field 5'],'date':p['Field 6'],'profit':p['Field 8'],'commission':p['10.00%'],'guarantee':p['10.00%1'],'balance':p['Field 11'],'member':p['50.00%'],'central':p['50.00%1'],'transfer':p['Field 14'],'position':p['Field 15'],'note':p['Field 16'],'txhash':p['Field 17']};const v=M[f];return(v===undefined||v===null)?'':v;}
+function _payStatusOf(p){
+  for(const k of ['Field 15','Status','status','Field 13']){
+    const l=String(p[k]==null?'':p[k]).replace(/\s+/g,' ').trim().toLowerCase();
+    if(!l) continue;
+    if(l==='pending'||l.includes('รอ')) return 'Pending';
+    if(l==='approve'||l==='approved'||l==='paid'||l.includes('จ่ายแล้ว')||l.includes('อนุมัติ')) return 'Approve';
+    if(l==='review') return 'Review';
+  }
+  return 'Pending';
+}
+// v1.3: แถวใน Sheet มี 2 เลย์เอาต์ — (ก) แถวเดิม/legacy: ข้อมูลชิดซ้าย Field 7..Field 13 + โน้ตที่ '50.00%'  (ข) แถวที่ระบบสร้างเอง: ตามหัวคอลัมน์เดิม Field 8/10.00%/.../Field 17
+const _PAY_STD={profit:'Field 8',commission:'10.00%',guarantee:'10.00%1',balance:'Field 11',member:'50.00%',central:'50.00%1',transfer:'Field 14',note:'Field 16',txhash:'Field 17'};
+const _PAY_LEG={profit:'Field 7',commission:'Field 8',guarantee:'Field 9',balance:'10.00%',member:'10.00%1',central:'Field 11',transfer:'Field 12',note:'50.00%',txhash:'50.00%1'};
+function _hasMoney(v){return v!==undefined&&v!==null&&/\d/.test(String(v))&&/^[\s$฿,.\-+\d]+$/.test(String(v));}
+function _payLegacy(p){return _hasMoney(p['Field 7'])&&_hasMoney(p['Field 12']);}
+function payVal(p,f){
+  const fix={bnb_id:p['Field 1'],name:p['Field 2'],team:p['Field 3']||'',lva:p['Field 4']||'',lvb:p['Field 5']||'',date:p['Field 6']};
+  let v;
+  if(f==='position') return _payStatusOf(p);
+  if(f in fix) v=fix[f];
+  else if(f==='note'){ v=p[_payLegacy(p)?_PAY_LEG.note:_PAY_STD.note]; }
+  else if(f==='sysnote'){ v=p['Field 16']; }
+  else if(f==='txhash'){ v=p['Field 17']; if((v===undefined||v===null||v==='')&&_payLegacy(p)) v=p[_PAY_LEG.txhash]; }
+  else v=p[(_payLegacy(p)?_PAY_LEG:_PAY_STD)[f]];
+  return(v===undefined||v===null)?'':v;
+}
 function payNum(p,f){return parseFloat(String(payVal(p,f)).replace(/[$,\s]/g,''))||0;}
 function fmt(n){return n.toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2});}
 function fmtUSD(n){return "$"+fmt(n);}
@@ -1153,23 +1290,6 @@ function tcBadge(st){
   if(st==='Rejected')return'<span class="tc-stat tc-st-rejt">❌ ไม่อนุมัติ</span>';
   if(st==='Editing') return'<span class="tc-stat tc-st-edit">✏️ แก้ไขข้อมูล</span>';
   return'<span class="tc-stat tc-st-pend">'+tccT('m1.wWait')+'</span>';
-}
-
-// Load functions (stripped of UI side-effects not present in member.html)
-async function loadMembers(force=false){
-  if(!force){const c=ssGet(SS_MEMBERS);if(c){MEMBERS=c;return;}}
-  const records=await ndbFetchAll('members');
-  MEMBERS=records; ssSet(SS_MEMBERS,records);
-}
-async function loadTeams(force=false){
-  if(!force){const c=ssGet(SS_TEAMS);if(c){TEAMS=c;return;}}
-  const d=await ndbFetch('teams',{limit:100});
-  TEAMS=d.list||d.data?.list||[]; ssSet(SS_TEAMS,TEAMS);
-}
-async function loadPayments(force=false){
-  if(!force){const c=ssGet(SS_PAYMENTS);if(c){PAYMENTS=c;return;}}
-  const records=await ndbFetchAll('payments',{sort:'-Id'});
-  PAYMENTS=records; ssSet(SS_PAYMENTS,records);
 }
 
 // ════════════════════════════════
@@ -1745,7 +1865,7 @@ function tcS5Team(teamName){
     const t=payVal(p,'team'),la=payVal(p,'lva'),lb=payVal(p,'lvb');
     return t===teamName||la===teamName||lb===teamName;
   });
-  if(!allRows.length) return `<div style="text-align:center;padding:24px;color:var(--muted);">📭 ${tccT('m1.teamEmpty')} <b>${teamName}</b></div>`;
+  if(!allRows.length) return `<div style="text-align:center;padding:24px;color:var(--muted);">📭 ${tccT('m1.teamEmpty')} <b>${teamLabel(teamName)}</b></div>`;
 
   // ── เดือน dropdown ────────────────────────────────────────────
   const months={};
@@ -1788,7 +1908,7 @@ function tcS5Team(teamName){
       display:flex;align-items:center;gap:12px;">
     <div style="font-size:2rem;">🏆</div>
     <div style="flex:1;">
-      <div style="font-size:.95rem;font-weight:800;color:var(--gold);">${teamName}</div>
+      <div style="font-size:.95rem;font-weight:800;color:var(--gold);">${teamLabel(teamName)}</div>
       <div style="font-size:.72rem;color:var(--text-dim);margin-top:3px;">YT: ${fmtD(ytAmt)} · LA: ${fmtD(laAmt)} · LB: ${fmtD(lbAmt)}</div>
     </div>
     <div style="text-align:right;">
@@ -1988,7 +2108,7 @@ function tcS5Members(teamName){
         display:flex;align-items:center;gap:12px;">
       <div style="font-size:1.8rem;">👥</div>
       <div style="flex:1;">
-        <div style="font-size:.92rem;font-weight:800;color:rgba(96,165,250,.95);">${teamName}</div>
+        <div style="font-size:.92rem;font-weight:800;color:rgba(96,165,250,.95);">${teamLabel(teamName)}</div>
         <div style="font-size:.7rem;color:var(--text-dim);margin-top:2px;">${tccT('m1.allMembersSub')}</div>
       </div>
       <div style="text-align:right;">
@@ -2048,7 +2168,7 @@ function tcS5Members(teamName){
   const memberRows=pageMembers.map((m,i)=>{
     const id=memVal(m,'id'), name=memVal(m,'name');
     const status=memVal(m,'status');
-    const lva=memVal(m,'lva')||'—', lvb=memVal(m,'lvb')||'—';
+    const lva=teamLabel(memVal(m,'lva'))||'—', lvb=teamLabel(memVal(m,'lvb'))||'—';
     // กรอง payment ตามเดือนถ้าเลือกเดือน
     const memberPays=_tcMembMonth
       ? PAYMENTS.filter(p=>{
@@ -2127,19 +2247,14 @@ function _tcOpenWithdrawModal(memberId, wallet, amount){
     tccNotif('warn',tccT('m1.wNoWallet'),tccT('m1.wNoWalletS'));
     return;
   }
-  // ตรวจ Pending ที่มีอยู่แล้ว
-  ndbFetch('withdrawals',{limit:50}).then(d=>{
-    const list = d.list||d.data||d||[];
-    const hasPending = list.some(w=>
-      String(w.MemberId||'').trim()===String(memberId).trim() &&
-      String(w.Status||'').toLowerCase()==='pending'
-    );
-    if(hasPending){
+  // ตรวจ Pending ที่มีอยู่แล้ว (เซิร์ฟเวอร์ตรวจซ้ำอีกชั้นตอนส่งคำขอ)
+  loadMe(true).then(d=>{
+    if((d.withdrawals||[]).some(w=>String(w.Status||'').toLowerCase()==='pending')){
       tccNotif('warn',tccT('m1.wPend'),tccT('m1.wPendS'));
       return;
     }
     _tcShowWithdrawModal(memberId, wallet, amount);
-  }).catch(()=> _tcShowWithdrawModal(memberId, wallet, amount));
+  }).catch(e=>tccNotif('error',tccT('m1.wFail'),e.message));
 }
 
 function _tcShowWithdrawModal(memberId, wallet, amount){
@@ -2188,13 +2303,10 @@ async function _tcConfirmWithdraw(memberId, wallet, amount){
   if(overlay) overlay.style.display = 'none';
   try{
     tccNotif('info',tccT('m1.wSending'),'');
-    await ndbInsert('withdrawals', {
-      MemberId     : memberId,
-      WalletAddress: wallet,
-      Amount       : parseFloat(amount).toFixed(2),
-      Status       : 'Pending',
-      RequestedAt  : new Date().toISOString(),
-    });
+    // เซิร์ฟเวอร์คำนวณยอดและใช้กระเป๋าจากฐานข้อมูลเอง
+    const res = await tcApi('/api/me/withdraw',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':'wd-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)},body:'{}'});
+    amount = res.amount;
+    ssClear();
     tccNotif('success',tccT('m1.wOk'),tccT('m1.wOkS',{a:'$'+parseFloat(amount).toFixed(2)}));
     // รีเฟรชแท็บเพื่อแสดงประวัติการถอนใหม่
     window._refTabLoadedFor = null;
@@ -2211,8 +2323,7 @@ async function _tcLoadWdHistory(memberId){
   const wrap = document.getElementById('ref-wd-hist-inner');
   if(!wrap) return;
   try{
-    const d    = await ndbFetch('withdrawals', { limit:50 });
-    const all  = d.list||d.data||d||[];
+    const all  = (await loadMe()).withdrawals||[];
     // กรองเฉพาะของสมาชิกคนนี้
     const mine = all.filter(w=>String(w.MemberId||'').trim()===String(memberId).trim());
     if(!mine.length){
@@ -2268,16 +2379,18 @@ async function _tcLoadWdHistory(memberId){
 async function _tcLoadWdAndRenderBalance(memberId, totalBonus, wallet){
   const wrapEl = document.getElementById('ref-wd-balance-wrap');
   const histEl = document.getElementById('ref-wd-hist-inner');
-  const REF_MIN = REF_BONUS_PER_MEMBER * 5;
-
-  // โหลด withdrawals ของสมาชิกคนนี้
-  let allWd = [];
+  let allWd = [], ref = null;
   try{
-    const d = await ndbFetch('withdrawals',{limit:200});
-    allWd = (d.list||d.data||d||[])
-      .filter(w=>String(w.MemberId||'').trim()===String(memberId).trim());
-  }catch(e){ console.warn('[Wd]',e.message); }
-
+    const d = await loadMe();
+    allWd = d.withdrawals||[]; ref = d.referral||null;
+  }catch(e){
+    console.warn('[Wd]',e.message);
+    if(wrapEl) wrapEl.textContent = tccT('m1.wLoadFail',{e:e.message});
+    return;
+  }
+  // ยอดจากเซิร์ฟเวอร์ (ชุดเดียวกับที่ใช้ตรวจตอนถอน)
+  const REF_MIN = (ref && ref.min) || REF_BONUS_PER_MEMBER * 5;
+  if(ref) totalBonus = ref.total;
   const totalPaid   = allWd.filter(w=>(w.Status||'').toLowerCase()==='paid')
                            .reduce((s,w)=>s+parseFloat(w.Amount||0),0);
   const hasPending  = allWd.some(w=>(w.Status||'').toLowerCase()==='pending');
@@ -3444,6 +3557,69 @@ async function tcSubmitJob(){
 // ════════════════════════════════
 //  DASHBOARD INIT
 // ════════════════════════════════
+// ── [SSO] ใช้การล็อกอินของระบบหลัก (index.html) — หน้านี้ไม่มีฟอร์มล็อกอินของตัวเอง ──
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwocCEr-mQu6esBJBRRElo68Y2GLPJryhAShi9FSm__G9mD0TV5oa9IAa8cFxBn_GlILw/exec';
+
+// session ของระบบหลัก (อายุเท่าที่ index.html กำหนด: 24 ชม. หรือ 30 วันเมื่อเลือกจดจำ)
+function tcMainSession(){
+  try{
+    const s=JSON.parse(localStorage.getItem('tcc_login_session')||'null');
+    if(!s||!s.uid) return null;
+    const ttl=(localStorage.getItem('tcc_remember_me')==='1'?30:1)*86400000;
+    return Date.now()-(s.savedAt||0)>ttl ? null : s;
+  }catch(e){ return null; }
+}
+async function tcGas(action,data,token){
+  const res=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify({action,data,token:token||''}),redirect:'follow',signal:AbortSignal.timeout(30000)});
+  const j=await res.json();
+  if(!j.ok) throw new Error(j.error||('GAS '+action));
+  return j.data;
+}
+// แลก session ของระบบหลักเป็น member token ของ API ใหม่ (วิธีเดียวกับปุ่ม Shopping)
+async function tcSso(main){
+  const remember=localStorage.getItem('tcc_remember_me')==='1';
+  let gas=(main.token&&(!main.tokenExp||Date.now()<main.tokenExp-60000))?main.token:'';
+  if(!gas&&main.passHash){   // เซสชันรุ่นเก่า
+    const r=await tcGas('issueSession',{uid:main.uid,passHash:main.passHash,remember});
+    gas=(r&&r.token)||'';
+  }
+  if(!gas) throw new Error(tccT('m1.au.expired'));
+  const t=await tcGas('mpSsoTicket',{remember},gas);
+  const d=await tcApi('/api/member/sso-exchange',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ticket:t&&t.ticket})});
+  if(!d.token||!d.member||!_sameId(d.member.BNB_ID,main.uid)) throw new Error(tccT('m1.au.expired'));
+  tcSessSet(d,d.member.BNB_ID);
+}
+// ไปหน้าล็อกอินของระบบหลัก
+function tcGoLogin(clear){
+  if(clear){ tcSessClear(); try{ ['tcc_login_session','tcc_remember_me','tcc_uid'].forEach(k=>localStorage.removeItem(k)); }catch(e){} }
+  const base=window.location.href.split('?')[0].split('#')[0].replace(/member\.html$/i,'');
+  window.location.replace(base+CFG.INDEX_FILE);
+}
+// คืน uid ของบัญชีที่ล็อกอินอยู่ · null = กำลังพาไปหน้าล็อกอิน
+async function tcEnsureMember(uid){
+  const main=tcMainSession(), wk=tcSessGet();
+  if(!main){
+    if(wk&&_sameId(wk.bnbId,uid)) return wk.bnbId;
+    tcGoLogin(false); return null;
+  }
+  if(!wk||!_sameId(wk.bnbId,main.uid)){ tcSessClear(); await tcSso(main); }
+  return main.uid;
+}
+function tcShowAuthError(uid,msg){
+  const btn='border:none;border-radius:8px;padding:10px 20px;font-weight:700;cursor:pointer;margin:6px;';
+  const root=document.getElementById('dash-root');
+  root.innerHTML=`<div class="loading-wrap">
+    <div style="font-size:14px;color:var(--t2)" data-i18n="m1.au.fail">${tccT('m1.au.fail')}</div>
+    <div style="font-size:11px;color:var(--t3);margin-top:6px">${_escHtml(msg)}</div>
+    <div style="margin-top:12px">
+      <button id="tc-au-retry" style="${btn}background:rgba(255,255,255,.08);color:var(--text)" data-i18n="m1.retry">${tccT('m1.retry')}</button>
+      <button id="tc-au-login" style="${btn}background:var(--y);color:#000" data-i18n="m1.au.relogin">${tccT('m1.au.relogin')}</button>
+    </div></div>`;
+  document.getElementById('tc-au-retry').onclick=()=>initDashboard(uid);
+  document.getElementById('tc-au-login').onclick=()=>tcGoLogin(true);
+}
+
 async function initDashboard(uid) {
   const _uidLbl0 = document.getElementById('dashUidLabel');
   _uidLbl0.removeAttribute('data-i18n');   // [I18N] กัน tccApplyLang เขียนทับ UID ด้วยข้อความ "กำลังโหลด"
@@ -3453,7 +3629,18 @@ async function initDashboard(uid) {
 
   try {
     // Load data in parallel
-    await Promise.all([loadMembers(), loadTeams(), loadPayments()]);
+    try {
+      const own = await tcEnsureMember(uid);
+      if (!own) return;
+      if (!_sameId(own, uid)) { uid = own; _uidLbl0.textContent = 'UID: ' + uid; ME_DATA = null; }
+      try { await loadMe(true); }
+      catch (e) {
+        if (e.status !== 401) throw e;
+        tcSessClear();
+        if (!(await tcEnsureMember(uid))) return;
+        await loadMe(true);
+      }
+    } catch (e) { console.warn('[SSO]', e); tcShowAuthError(uid, e.message); return; }
 
     // Identity: find member by Binance UID stored in session
     const member = MEMBERS.find(m => String(memVal(m,'id')).trim() === String(uid).trim());
@@ -3499,6 +3686,7 @@ function showView(name) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   const el = document.getElementById('view-' + name);
   if (el) el.classList.add('active');
+  if (name === 'terms' && typeof tccTermsLoad === 'function') tccTermsLoad();   // [TC-INFO]
 }
 
 function goBack() {
@@ -3586,11 +3774,12 @@ function regStep1Next() {
 function regStep2Next() {
   const team = document.getElementById('r-team').value;
   if (!team) { showMsg(tccT('m1.reg.v.team')); return; }
+  if (!/^0x[0-9a-fA-F]{40}$/.test(document.getElementById('r-wallet').value.trim())) { showMsg(tccT('m1.reg.v.wallet')); return; }
   document.getElementById('sum-name').textContent     = document.getElementById('r-name').value.trim();
   document.getElementById('sum-phone').textContent    = document.getElementById('r-phone').value.trim();
   document.getElementById('sum-email').textContent    = document.getElementById('r-email').value.trim();
   document.getElementById('sum-uid').textContent      = document.getElementById('r-uid').value.trim();
-  document.getElementById('sum-team').textContent     = team;
+  document.getElementById('sum-team').textContent     = teamLabel(team);
   document.getElementById('sum-province').textContent = document.getElementById('r-province').value || tccT('m1.reg.unspec');
   regGoStep(3);
 }
@@ -3608,19 +3797,22 @@ async function regSubmit() {
     country:  document.getElementById('r-country').value,
     province: document.getElementById('r-province').value,
     refCode:  document.getElementById('r-ref').value.trim(),
+    wallet:   document.getElementById('r-wallet').value.trim(),
     regDate:  new Date().toISOString(),
   };
   btn.textContent = tccT('m1.reg.sending');
   btn.disabled = true;
   try {
-    const res = await fetch(CFG.WORKER_URL + '/register', {
+    // ฟิลด์ตามที่ API ใหม่รับ (สถานะเริ่มต้น Pending กำหนดโดยเซิร์ฟเวอร์)
+    const res = await fetch(CFG.WORKER_URL + '/api/members', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({ BNB_ID: payload.uid, Name: payload.name, Phone: payload.phone, Team: payload.team,
+        'Address Wallet': payload.wallet, Country: payload.country, Province: payload.province, ReferrerId: payload.refCode }),
     });
     let data = {};
     try { data = await res.json(); } catch(e) {}
-    if (res.ok || data.success) {
+    if (res.ok) {
       const link = buildRefLink(payload.uid);
       document.getElementById('successUid').textContent  = payload.uid;
       document.getElementById('successLink').textContent = link;
@@ -3628,7 +3820,7 @@ async function regSubmit() {
       document.getElementById('regBody').style.display   = 'none';
       document.getElementById('regSuccess').style.display = 'flex';
     } else {
-      throw new Error(data.message || tccT('m1.reg.err1'));
+      throw new Error(data.error || data.message || tccT('m1.reg.err1'));
     }
   } catch(err) {
     errEl.textContent   = '❌ ' + (err.message || tccT('m1.reg.err2'));
@@ -3647,6 +3839,21 @@ function copySuccessLink() {
   }
 }
 
+// ── [API-NEW] รายชื่อทีมตามประเทศจากฐานข้อมูล ──
+let _regTeams=null;
+async function regLoadTeams(){
+  const sel=document.getElementById('r-team'), cc=document.getElementById('r-country').value;
+  try{
+    if(!_regTeams){ const d=await tcApi('/api/noco/teams?limit=500'); _regTeams=d.list||[]; }
+  }catch(e){ showMsg(e.message); return; }
+  while(sel.options.length>1) sel.remove(1);
+  _regTeams.forEach(t=>{
+    const name=String(t['ฐานข้อมูลทีม']||'').trim(), tc=String(t.Country||'').trim().toUpperCase()||'TH';
+    if(name && tc===cc) sel.add(new Option(name, name+'|'+tc));
+  });
+}
+document.getElementById('r-country').addEventListener('change', regLoadTeams);
+
 // ════════════════════════════════
 //  INIT — ตรวจ ?view= param
 // ════════════════════════════════
@@ -3660,6 +3867,7 @@ function copySuccessLink() {
 
   if (view === 'register') {
     showView('register');
+    regLoadTeams();
     if (ref) { try { sessionStorage.setItem('tcc_ref', ref); } catch(e) {} }
     const storedRef = (() => { try { return sessionStorage.getItem('tcc_ref') || ref; } catch(e){ return ref; } })();
     if (storedRef) {
@@ -3669,7 +3877,7 @@ function copySuccessLink() {
     }
 
   } else if (view === 'dashboard') {
-    const activeUid = uid || (() => { try { return sessionStorage.getItem('tcc_uid') || ''; } catch(e){ return ''; } })();
+    const activeUid = (tcMainSession() || {}).uid || uid || (() => { try { return sessionStorage.getItem('tcc_uid') || ''; } catch(e){ return ''; } })();
     if (activeUid) {
       showView('dashboard');
       initDashboard(activeUid);
